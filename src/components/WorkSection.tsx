@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { createPortal } from 'react-dom';
 import LabBanner from './LabBanner';
 
 interface Project {
@@ -258,6 +259,7 @@ export default function WorkSection() {
         <LabBanner />
 
       {/* ── MODAL POPUP ── */}
+      {createPortal(
       <AnimatePresence>
         {activeProject && (
           <>
@@ -269,7 +271,7 @@ export default function WorkSection() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setActiveProject(null)}
-              className="fixed inset-0 bg-brutal-dark/70 backdrop-blur-sm z-50"
+              className="fixed inset-0 bg-brutal-dark/70 backdrop-blur-sm z-[200]"
             />
 
             {/* Modal box */}
@@ -279,12 +281,21 @@ export default function WorkSection() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 30 }}
               transition={{ type: 'spring', bounce: 0.3, duration: 0.5 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
+              className="fixed inset-0 z-[200] flex items-center justify-center p-4 pointer-events-none"
             >
               <div
-                className="pointer-events-auto bg-white border-3 border-brutal-dark shadow-[8px_8px_0px_0px_#111111] max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+                className="pointer-events-auto relative flex flex-col bg-white border-3 border-brutal-dark shadow-[8px_8px_0px_0px_#111111] max-w-2xl w-full max-h-[85dvh]"
                 onClick={(e) => e.stopPropagation()}
               >
+                  {/* Close button */}
+                  <button
+                    onClick={() => setActiveProject(null)}
+                    className="absolute top-3 right-3 z-10 w-11 h-11 bg-white border-2 border-brutal-dark font-black text-brutal-dark flex items-center justify-center hover:bg-brutal-yellow transition-colors duration-150 shadow-[2px_2px_0px_0px_#111111]"
+                    aria-label="Tutup"
+                  >
+                    ✕
+                  </button>
+                <div className="overflow-y-auto overscroll-contain">
                 {/* Modal header image */}
                 <div className={`h-40 border-b-3 border-brutal-dark relative overflow-hidden ${activeProject.color}`}>
                   <img
@@ -295,14 +306,6 @@ export default function WorkSection() {
                       (e.currentTarget as HTMLImageElement).style.display = 'none';
                     }}
                   />
-                  {/* Close button */}
-                  <button
-                    onClick={() => setActiveProject(null)}
-                    className="absolute top-3 right-3 w-9 h-9 bg-white border-2 border-brutal-dark font-black text-brutal-dark flex items-center justify-center hover:bg-brutal-yellow transition-colors duration-150 shadow-[2px_2px_0px_0px_#111111]"
-                    aria-label="Tutup"
-                  >
-                    ✕
-                  </button>
                 </div>
 
                 {/* Modal content */}
@@ -373,11 +376,14 @@ export default function WorkSection() {
                     TUTUP
                   </button>
                 </div>
+                </div>
               </div>
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body,
+      )}
 
       <style>{`
         @keyframes ripple-expand {

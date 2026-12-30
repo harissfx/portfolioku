@@ -63,7 +63,7 @@ export default function LabBanner() {
       }}
       className="lab mt-8 border-3 border-brutal-dark overflow-hidden text-white"
     >
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4 p-8 text-center relative cursor-pointer select-none">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-4 p-4 md:p-8 text-center relative cursor-pointer select-none">
         {!still && <IdeaPhysics anchor={mascot} answered={answered} collapse={false} />}
         <div className="font-black text-2xl md:text-3xl min-h-[6rem]">
           <p>Gimana kalau...</p>
@@ -92,7 +92,7 @@ export default function LabBanner() {
 
         <motion.div
           ref={mascot}
-          className="relative mx-auto w-40 aspect-[1/2]"
+          className="relative mx-auto w-32 md:w-40 aspect-[1/2]"
           style={{ transformOrigin: '50% 100%' }}
           animate={acting}
           variants={{
@@ -161,7 +161,7 @@ export default function LabBanner() {
           {still && <img src="/images/maskot-ide.png" alt="" className={layer} />}
         </motion.div>
 
-        <div className="min-h-[320px] flex flex-col items-center justify-center gap-3">
+        <div className="min-h-[300px] md:min-h-[320px] flex flex-col items-center justify-center gap-3">
           <AnimatePresence mode="wait">
             {answered && (
               <motion.p

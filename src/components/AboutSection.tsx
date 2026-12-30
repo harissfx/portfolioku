@@ -33,27 +33,12 @@ export default function AboutSection() {
     },
   };
 
-  const skills = [
-    '3D Modeling & Design',
-    'Blender',
-    'Fusion 360',
-    'PCB Design',
-    'EasyEDA',
-    'KiCad',
-    'Schematic Design',
-    'Web Development',
-    'Dashboard Webserver',
-    'IoT Web Interface',
-    'React / Next.js',
-    'Node.js',
-    'REST API',
-    'Custom APK',
-    'Android Development',
-    'MIT App Inventor',
-    'IoT Interface Design',
-    'ESP32 / ESP8266',
-    'Arduino',
-    'Git / GitHub',
+  // warnanya sama dengan yang dipakai banner untuk tiap bidang
+  const skillGroups = [
+    { title: 'PCB & Elektronika', color: '#d4ff00', items: ['EasyEDA', 'KiCad', 'ESP32 / ESP8266', 'Arduino'] },
+    { title: 'Desain 3D', color: '#ffb84d', items: ['FreeCAD', 'Fusion 360', 'Blender', '3D Printing'] },
+    { title: 'Web', color: '#7ee8ff', items: ['React / Next.js', 'Node.js', 'REST API', 'Dashboard IoT'] },
+    { title: 'App', color: '#ff8fab', items: ['Android', 'Flutter', 'MIT App Inventor'] },
   ];
 
   const containerVariants = {
@@ -105,30 +90,19 @@ export default function AboutSection() {
 
           <div className="font-mono text-sm sm:text-base leading-relaxed text-slate-300 gap-6 flex flex-col max-w-xl select-none">
             <p>
-              Saya adalah developer dan maker yang berfokus pada pengembangan
-              sistem IoT, mikrokontroler, serta aplikasi web modern. Saya
-              menyukai proses mengubah ide menjadi perangkat nyata yang dapat
-              bekerja secara otomatis dan memberikan solusi untuk kebutuhan
-              sehari-hari.
+              Saya adalah seseorang yang suka bereksperimen, mengeksplorasi teknologi, dan mengubah ide-ide di kepala menjadi sesuatu yang nyata. Bagi saya, selalu ada hal menarik untuk dicoba, entah itu membuat perangkat elektronik, merakit proyek IoT, atau menciptakan sesuatu yang belum pernah saya buat sebelumnya.
             </p>
 
             <p>
-              Pengalaman saya mencakup pengembangan proyek menggunakan ESP32,
-              ESP8266, Arduino, sensor elektronik, sistem kontrol servo,
-              desain PCB, hingga integrasi perangkat keras dengan dashboard
-              web dan layanan berbasis internet.
+              Saya senang bermain di antara hardware dan software. Mulai dari merancang PCB, mendesain casing 3D, mengutak-atik ESP32, hingga mengembangkan aplikasi dan web untuk menghubungkan semuanya menjadi satu sistem yang bisa bekerja.
             </p>
 
             <p>
-              Selain hardware, saya juga mengembangkan aplikasi menggunakan
-              React, Next.js, Tailwind CSS, dan Node.js untuk membangun
-              antarmuka yang cepat, responsif, dan mudah digunakan.
+              Tidak semua eksperimen berakhir sesuai rencana. Ada rangkaian yang gagal, kode yang bikin pusing, sampai proyek yang harus dibongkar dan dimulai lagi. Tapi justru proses trial and error itulah yang membuat kegiatan ini menyenangkan. Karena terkadang, penemuan terbaik datang dari hal-hal yang awalnya cuma iseng dicoba.
             </p>
 
             <p>
-              Saya percaya bahwa teknologi terbaik bukan hanya terlihat keren,
-              tetapi juga dapat bekerja stabil, efisien, dan menyelesaikan
-              masalah nyata.
+              Buat saya, menjadi maker bukan sekadar tentang membuat sesuatu, tetapi tentang rasa penasaran untuk terus mencoba, belajar, dan menciptakan hal baru. Always curious, always building.
             </p>
           </div>
 
@@ -202,15 +176,25 @@ export default function AboutSection() {
               once: true,
               amount: 0.1,
             }}
-            className="flex flex-wrap gap-3.5 overflow-visible"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-visible"
           >
-            {skills.map((skill, index) => (
+            {skillGroups.map((group) => (
               <motion.div
-                key={index}
+                key={group.title}
                 variants={skillVariants}
-                className="border-2 border-brutal-yellow text-brutal-yellow px-4 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase select-none cursor-default"
+                className="border-2 p-4 select-none"
+                style={{ borderColor: group.color, boxShadow: `5px 5px 0 0 ${group.color}` }}
               >
-                {skill}
+                <h4 className="font-black text-lg mb-3" style={{ color: group.color }}>
+                  {group.title}
+                </h4>
+                <ul className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <li key={item} className="bg-white/10 text-white px-2.5 py-1 font-mono text-xs font-bold">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </motion.div>
             ))}
           </motion.div>
