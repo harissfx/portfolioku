@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
-import { Github, Linkedin, Twitter, Send } from 'lucide-react';
+import { Github, Linkedin, Twitter, Send, MessageCircle } from 'lucide-react';
 
 export default function AboutSection() {
   const socials = [
     { name: 'GitHub', link: 'https://github.com/harissfx', icon: Github },
     { name: 'LinkedIn', link: 'https://linkedin.com/in/haris-syc', icon: Linkedin },
     { name: 'X', link: 'https://x.com/HarisSfx', icon: Twitter },
+    { name: 'WhatsApp', link: 'https://wa.me/6285124014109', icon: MessageCircle },
     { name: 'Telegram', link: 'https://t.me/HanzOfc', icon: Send },
   ];
 
@@ -207,18 +208,7 @@ export default function AboutSection() {
               <motion.div
                 key={index}
                 variants={skillVariants}
-                whileHover={{
-                  scale: 1.1,
-                  rotate: -3,
-                  backgroundColor: '#d4ff00',
-                  color: '#111111',
-                  boxShadow: '4px 4px 0px 0px #d4ff00',
-                  zIndex: 20,
-                }}
-                whileTap={{
-                  scale: 0.95,
-                }}
-                className="border-2 border-brutal-yellow text-brutal-yellow px-4 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase transition-all duration-200 select-none cursor-default"
+                className="border-2 border-brutal-yellow text-brutal-yellow px-4 py-2.5 font-mono text-xs sm:text-sm font-bold uppercase select-none cursor-default"
               >
                 {skill}
               </motion.div>

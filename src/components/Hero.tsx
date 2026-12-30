@@ -1,7 +1,11 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, lazy, Suspense } from 'react';
 import { motion } from 'motion/react';
 import ScrambleText from './ScrambleText';
 import TerminalCard from './TerminalCard';
+import TypingRoles from './TypingRoles';
+
+// Dimuat hanya di desktop, supaya HP tidak perlu mengunduh three.js
+const Lanyard = lazy(() => import('./Lanyard'));
 
 function StatCounter({ endValue, label, delay = 0 }: { endValue: number; label: string; delay?: number }) {
   const [count, setCount] = useState(0);
@@ -54,14 +58,7 @@ function StatCounter({ endValue, label, delay = 0 }: { endValue: number; label: 
         duration: 0.6,
         delay: delay + 0.1,
       }}
-      whileHover={{
-        y: -6,
-        x: -2,
-        rotate: [0, -1, 1, 0],
-        boxShadow: '10px 10px 0px 0px #111111',
-      }}
-      transition-hover={{ type: 'spring', stiffness: 400, damping: 10 }}
-      className="border-3 border-brutal-dark p-4 md:p-6 bg-white shadow-[4px_4px_0px_0px_#111111] cursor-grab active:cursor-grabbing flex-1 min-w-[140px] select-none text-left"
+      className="border-3 border-brutal-dark p-4 md:p-6 bg-white shadow-[4px_4px_0px_0px_#111111] flex-1 min-w-[140px] select-none text-left"
     >
       <span className="block text-3xl md:text-4xl font-black text-brutal-pink mb-1 font-mono">
         {count}+
@@ -75,7 +72,8 @@ function StatCounter({ endValue, label, delay = 0 }: { endValue: number; label: 
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [canDrag, setCanDrag] = useState(false);
+  // Dibaca sejak render pertama, supaya kartu terminal (versi HP) tidak berkedip di desktop
+  const [canDrag, setCanDrag] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
 
   useEffect(() => {
     const mql = window.matchMedia('(min-width: 1024px)');
@@ -103,62 +101,47 @@ export default function Hero() {
       id="hero"
       className="grid grid-cols-1 lg:grid-cols-12 min-h-[95vh] pt-32 pb-16 px-4 md:px-8 xl:px-12 items-center gap-10 bg-grid relative overflow-visible"
     >
-      {/* Playful Interactive Workspace Sticker Badge (Draggable on Desktop only) */}
-      <motion.div
-        drag={canDrag}
-        dragConstraints={containerRef}
-        dragElastic={0.4}
-        whileDrag={{ scale: 1.15, rotate: -8, cursor: 'grabbing' }}
-        whileHover={{ rotate: 12, scale: 1.05 }}
-        initial={{ scale: 0, x: 100, y: -50 }}
-        animate={{ scale: 1, x: 0, y: 0 }}
-        transition={{
-          type: 'spring',
-          stiffness: 150,
-          damping: 15,
-          delay: 1.2,
-        }}
-        className="absolute top-26 right-4 md:right-16 z-30 bg-brutal-pink border-3 border-brutal-dark text-white px-4 py-2 font-mono font-black uppercase text-xs tracking-widest shadow-[4px_4px_0px_0px_#111111] rotate-[-6deg] select-none cursor-grab active:cursor-grabbing hidden sm:block"
-      >
-        <span className="inline-block animate-bounce mr-1">✊</span> Haris Pemula
-      </motion.div>
+      {/* Lanyard selebar layar supaya tidak terpotong saat ditarik */}
+      {canDrag && (
+        <div className="absolute top-20 bottom-0 left-1/2 w-screen -translate-x-1/2 z-20 pointer-events-none">
+          <Suspense fallback={null}>
+            <Lanyard
+              frontImage="/lanyard/depan.png"
+              backImage="/lanyard/belakang.png"
+              anchor="right"
+              size={0.42}
+              strapLength={0.85}
+              strapColor="#111111"
+              strapImage="/lanyard/tali.png"
+              strapWidth={0.95}
+            />
+          </Suspense>
+        </div>
+      )}
 
       {/* Left Column (Content) */}
       <div className="lg:col-span-7 flex flex-col justify-center text-left">
         <h1 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase leading-[0.95] tracking-tight mb-6">
           <span className="overflow-hidden inline-block py-1">
-            <motion.span
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              transition={{ type: 'spring', duration: 0.8, bounce: 0.3, delay: 0.1 }}
-              className="inline-block"
-            >
+            <span className="inline-block">
               <ScrambleText text="HARDWARE &" delay={100} />
-            </motion.span>
+            </span>
           </span>
           <br />
           <span className="overflow-hidden inline-block py-1">
-            <motion.span
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              transition={{ type: 'spring', duration: 0.8, bounce: 0.3, delay: 0.3 }}
-              className="inline-block"
-            >
+            <span className="inline-block">
               <ScrambleText text="SOFTWARE" delay={400} />
-            </motion.span>
+            </span>
           </span>
           <br />
           <span className="overflow-hidden inline-block py-2">
-            <motion.span
-              initial={{ y: '100%', rotate: -15, scale: 0.8 }}
-              animate={{ y: 0, rotate: -2, scale: 1 }}
-              transition={{ type: 'spring', duration: 1, bounce: 0.4, delay: 0.6 }}
-              className="inline-block bg-brutal-yellow px-3 sm:px-4 py-1 border-3 border-brutal-dark shadow-[4px_4px_0_0_#111111] my-1 origin-left"
-            >
+            <span className="inline-block bg-brutal-yellow px-3 sm:px-4 py-1 border-3 border-brutal-dark shadow-[4px_4px_0_0_#111111] my-1 origin-left -rotate-2">
               <ScrambleText text="ENGINEER" delay={800} />
-            </motion.span>
+            </span>
           </span>
         </h1>
+
+        <TypingRoles />
 
         <motion.p
           initial={{ y: 30 }}
@@ -191,7 +174,7 @@ Dari desain PCB hingga dashboard online yang mengendalikan perangkat nyata.
           
           <div className="grid grid-cols-2 gap-4 flex-1">
             <StatCounter endValue={2} label="Tahun Pengalaman" delay={1.1} />
-            <StatCounter endValue={500} label="Proyek Selesai" delay={0.2} />
+            <StatCounter endValue={20} label="Proyek Selesai" delay={0.2} />
           </div>
         </div>
       </div>
@@ -203,9 +186,11 @@ Dari desain PCB hingga dashboard online yang mengendalikan perangkat nyata.
         transition={{ type: 'spring', duration: 1, bounce: 0.2, delay: 0.8 }}
         className="lg:col-span-12 xl:col-span-5 flex justify-center items-center overflow-visible"
       >
-        <div className="w-full max-w-md xl:max-w-lg">
-          <TerminalCard />
-        </div>
+        {!canDrag && (
+          <div className="w-full max-w-md">
+            <TerminalCard />
+          </div>
+        )}
       </motion.div>
     </section>
   );

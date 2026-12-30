@@ -10,7 +10,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
         {/* Attribution */}
         <p className="font-mono text-xs sm:text-sm text-brutal-dark/70 font-bold tracking-wide">
-  © {new Date().getFullYear()} Haris Syc. Building things.
+  © {Math.max(2027, new Date().getFullYear())} Haris Sync. Building things.
 </p>
 
         {/* Social Links */}

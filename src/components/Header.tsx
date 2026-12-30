@@ -160,6 +160,14 @@ export default function Header() {
                   Email ↗
                 </a>
                 <a
+                  href="https://wa.me/6285124014109"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 bg-white text-brutal-dark border-3 border-brutal-dark shadow-[6px_6px_0_0_#111111] hover:shadow-[4px_4px_0_0_#111111] active:translate-x-1 active:translate-y-1 active:shadow-none text-lg md:text-xl font-bold uppercase tracking-wider select-none"
+                >
+                  WhatsApp ↗
+                </a>
+                <a
                   href="https://t.me/HanzOfc"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -173,7 +181,7 @@ export default function Header() {
         </div>
 
         <div className="absolute bottom-8 text-center font-mono text-xs text-brutal-dark/60 select-none">
-          <p>© 2026 Haris Syc. Semua hak dilindungi.</p>
+          <p>© 2027 Haris Sync. Semua hak dilindungi.</p>
         </div>
       </div>
     </>

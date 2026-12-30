@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import LabBanner from './LabBanner';
 
 interface Project {
   id: string;
@@ -12,6 +13,7 @@ interface Project {
   detail: {
     description: string;
     tools: string[];
+    gallery: { src: string; caption: string; phone?: boolean }[];
     highlights: string[];
   };
 }
@@ -28,7 +30,7 @@ export default function WorkSection() {
       title: 'Desain 3D Modeling',
       category: 'Blender • Fusion 360 • CAD',
       color: 'bg-brutal-pink',
-      image: '/images/3d-modeling.jpg',
+      image: '/images/projek/cover-3d.jpg',
       link: '#',
       gridClass: 'lg:col-span-8 col-span-1',
       detail: {
@@ -36,10 +38,14 @@ export default function WorkSection() {
           'Pembuatan model 3D untuk keperluan prototyping produk, visualisasi desain elektronik, hingga render presentasi. Menggunakan Blender untuk aset kreatif dan Fusion 360 untuk desain engineering yang presisi. Hasil ekspor siap cetak 3D atau digunakan sebagai referensi manufaktur.',
         tools: ['Blender', 'Fusion 360', 'FreeCAD', 'STL Export', '3D Printing'],
         highlights: [
-          'Model enclosure custom untuk perangkat IoT',
-          'Render visualisasi produk photorealistic',
-          'Desain mekanik dengan toleransi presisi',
-          'Animasi 3D untuk presentasi proyek',
+          'Casing alat presensi RFID dengan layar dan dua tombol',
+          'Box Smart Home untuk ESP32 dan board relay',
+          'Casing yang dirancang pas dengan PCB',
+        ],
+        gallery: [
+          { src: '/images/projek/d1.jpg', caption: 'Casing alat presensi RFID' },
+          { src: '/images/projek/d2.jpg', caption: 'Box Smart Home' },
+          { src: '/images/projek/d3.jpg', caption: 'Casing untuk PCB custom' },
         ],
       },
     },
@@ -48,7 +54,7 @@ export default function WorkSection() {
       title: 'Desain PCB',
       category: 'EasyEDA • KiCad • Schematic',
       color: 'bg-brutal-yellow',
-      image: '/images/pcb-design.jpg',
+      image: '/images/projek/cover-pcb.jpg',
       link: '#',
       gridClass: 'lg:col-span-4 col-span-1',
       detail: {
@@ -56,10 +62,12 @@ export default function WorkSection() {
           'Perancangan PCB dari tahap skematik hingga layout siap produksi. Meliputi desain single-layer maupun multi-layer board, penempatan komponen optimal, routing jalur sinyal dan daya, serta persiapan file Gerber untuk fabrikasi. Sudah berpengalaman membuat modul sensor, driver motor, hingga board mikrokontroler custom.',
         tools: ['EasyEDA', 'KiCad', 'Altium Designer', 'Gerber Files', 'LCSC BOM'],
         highlights: [
-          'PCB custom ESP32 dengan antena terintegrasi',
-          'Driver motor brushless compact',
-          'Board sensor multi-channel',
-          'Integrasi power management & regulasi tegangan',
+          'Board ESP8266 dengan LED dan IR',
+          'Smart Power Monitor: ESP32, INA3221, dan relay',
+        ],
+        gallery: [
+          { src: '/images/projek/pcb1.jpg', caption: 'Board ESP8266 (tampilan 3D)' },
+          { src: '/images/projek/pcb2.jpg', caption: 'Smart Power Monitor berbasis ESP32' },
         ],
       },
     },
@@ -68,7 +76,7 @@ export default function WorkSection() {
       title: 'Website & Dashboard IoT',
       category: 'React • Node.js • WebServer IoT',
       color: 'bg-sky-500',
-      image: '/images/dashboard-iot.jpg',
+      image: '/images/projek/cover-web.jpg',
       link: '#',
       gridClass: 'lg:col-span-5 col-span-1',
       detail: {
@@ -76,10 +84,12 @@ export default function WorkSection() {
           'Membangun website sederhana hingga dashboard monitoring IoT berbasis web yang berjalan langsung di webserver ESP32/ESP8266. Tampilan real-time dengan grafik data sensor, kontrol relay & aktuator, serta notifikasi kondisi tertentu. Dapat diakses via LAN tanpa koneksi internet.',
         tools: ['React', 'Tailwind CSS', 'Node.js', 'WebSocket', 'ESP32 WebServer', 'MQTT'],
         highlights: [
-          'Dashboard monitoring suhu & kelembaban real-time',
-          'Kontrol relay via tombol web',
-          'Grafik historis data sensor',
-          'Autentikasi login halaman admin',
+          'Dashboard monitoring server dengan grafik request',
+          'Dashboard sensor kebun hidroponik',
+        ],
+        gallery: [
+          { src: '/images/projek/web1.jpg', caption: 'Pantau: monitoring server (data demo)' },
+          { src: '/images/projek/web2.jpg', caption: 'Kebun hidroponik (data demo)' },
         ],
       },
     },
@@ -88,18 +98,22 @@ export default function WorkSection() {
       title: 'Bikin APK Custom',
       category: 'Android • MIT App Inventor • Flutter • IoT UI',
       color: 'bg-amber-500',
-      image: '/images/custom-apk.jpg',
+      image: '/images/projek/cover-app.jpg',
       link: '#',
       gridClass: 'lg:col-span-7 col-span-1',
       detail: {
         description:
-          'Pembuatan aplikasi Android custom untuk kontrol dan monitoring perangkat IoT. Dari antarmuka sederhana berbasis MIT App Inventor hingga aplikasi lebih kompleks menggunakan framework modern. Mendukung komunikasi Bluetooth, WiFi, dan MQTT untuk integrasi langsung dengan ESP32/ESP8266.',
+          'Pembuatan aplikasi Android custom, dari pencatat keuangan usaha sampai kontrol dan monitoring perangkat IoT. Dari antarmuka sederhana berbasis MIT App Inventor hingga aplikasi lebih kompleks menggunakan framework modern. Mendukung komunikasi Bluetooth, WiFi, dan MQTT untuk integrasi langsung dengan ESP32/ESP8266.',
         tools: ['MIT App Inventor', 'Android Studio', 'Bluetooth Serial', 'MQTT', 'REST API'],
         highlights: [
-          'APK kontrol robot berbasis Bluetooth',
-          'Antarmuka monitoring sensor realtime',
-          'APK smart home dengan kontrol relay',
-          'UI IoT kustom sesuai kebutuhan proyek',
+          'Aplikasi keuangan usaha dengan target tabungan',
+          'Pembagi laba otomatis untuk modal, tabungan, dan jajan',
+          'Grafik distribusi dana dan tren pemasukan',
+        ],
+        gallery: [
+          { src: '/images/projek/app1.jpg', caption: 'Beranda', phone: true },
+          { src: '/images/projek/app3.jpg', caption: 'Pembagi otomatis', phone: true },
+          { src: '/images/projek/app2.jpg', caption: 'Statistik', phone: true },
         ],
       },
     },
@@ -241,6 +255,8 @@ export default function WorkSection() {
         ))}
       </div>
 
+        <LabBanner />
+
       {/* ── MODAL POPUP ── */}
       <AnimatePresence>
         {activeProject && (
@@ -266,7 +282,7 @@ export default function WorkSection() {
               className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none"
             >
               <div
-                className="pointer-events-auto bg-white border-3 border-brutal-dark shadow-[8px_8px_0px_0px_#111111] max-w-lg w-full max-h-[90vh] overflow-y-auto"
+                className="pointer-events-auto bg-white border-3 border-brutal-dark shadow-[8px_8px_0px_0px_#111111] max-w-2xl w-full max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Modal header image */}
@@ -301,6 +317,18 @@ export default function WorkSection() {
                   <p className="font-mono text-sm text-brutal-dark/80 leading-relaxed mb-6">
                     {activeProject.detail.description}
                   </p>
+
+                  {/* Galeri proyek */}
+                  <div className="grid grid-cols-6 gap-3 mb-6">
+                    {activeProject.detail.gallery.map((shot) => (
+                      <figure key={shot.src} className={shot.phone ? 'col-span-2' : 'col-span-6'}>
+                        <a href={shot.src} target="_blank" rel="noopener noreferrer">
+                          <img src={shot.src} alt={shot.caption} loading="lazy" className="w-full h-auto" />
+                        </a>
+                        <figcaption className="font-mono text-xs text-brutal-dark/70 mt-1">{shot.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
 
                   {/* Tools used */}
                   <div className="mb-6">

@@ -62,3 +62,27 @@ body {
   color: transparent;
 }
 
+
+@keyframes idea-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-idea { animation: idea-in 0.35s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-idea { animation: none; }
+}
+
+.lab {
+  background-color: #1746a2;
+  background-image: linear-gradient(#2c5cbb 2px, transparent 2px), linear-gradient(90deg, #2c5cbb 2px, transparent 2px);
+  background-size: 32px 32px;
+  animation: lab-grid 9s linear infinite;
+}
+@keyframes lab-grid { to { background-position: 32px 32px; } }
+@keyframes lab-float { 50% { transform: translateY(-7px); } }
+@keyframes lab-breathe { 50% { transform: scale(1.015); } }
+.lab-float { animation: lab-float 4.2s ease-in-out infinite; }
+.lab-breathe { animation: lab-breathe 4.8s ease-in-out infinite; transform-origin: bottom; }
+@media (prefers-reduced-motion: reduce) {
+  .lab, .lab-float, .lab-breathe { animation: none; }
+}

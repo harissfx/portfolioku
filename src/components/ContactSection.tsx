@@ -71,6 +71,22 @@ export default function ContactSection() {
                   Email ↗
                 </motion.a>
                 <motion.a
+                  href="https://wa.me/6285124014109"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{
+                    scale: 1.05,
+                    backgroundColor: '#111111',
+                    color: '#ff3366',
+                    boxShadow: '6px 6px 0px 0px #ff3366',
+                  }}
+                  whileTap={{ scale: 0.96, x: 3, y: 3, boxShadow: '2px 2px 0px 0px #111111' }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 10 }}
+                  className="btn-mega inline-block text-sm sm:text-base md:text-lg font-black uppercase tracking-wider text-brutal-dark bg-white px-6 py-3 md:px-8 md:py-4 border-3 border-brutal-dark shadow-[6px_6px_0_0_#111111] select-none cursor-pointer"
+                >
+                  WhatsApp ↗
+                </motion.a>
+                <motion.a
                   href="https://t.me/HanzOfc"
                   target="_blank"
                   rel="noopener noreferrer"
